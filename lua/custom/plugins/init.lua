@@ -15,11 +15,40 @@ return {
   },
 
   {
+    'stevearc/oil.nvim',
+    opts = {},
+    -- Optional dependencies
+    dependencies = { "nvim-tree/nvim-web-devicons" },
+  },
+
+  {
+    'kylechui/nvim-surround',
+    -- version = "*", -- Use for stability; omit to use `main` branch for the latest features
+    event = "VeryLazy",
+    config = function()
+        require("nvim-surround").setup({
+            -- Configuration here, or leave empty to use defaults
+        })
+    end
+  },
+
+  {
+    'akinsho/git-conflict.nvim',
+    version = "*",
+    config = true
+  },
+
+  {
+    'nvim-lualine/lualine.nvim',
+    dependencies = { 'nvim-tree/nvim-web-devicons' },
+  },
+
+  {
     'mbbill/undotree',
   },
 
   {
-    "vhyrro/luarocks.nvim",
+    'vhyrro/luarocks.nvim',
     priority = 1000,
     config = true,
   },
@@ -30,7 +59,7 @@ return {
     build = ':Neorg sync-parsers',
     dependencies = { 'luarocks.nvim' },
     cmd = { 'Neorg' },
-    version = "v7.0.0",
+    version = 'v7.0.0',
     priority = 30,
     config = function()
       require('neorg').setup {
@@ -50,14 +79,15 @@ return {
           ['core.dirman'] = {
             config = {
               workspaces = {
-                local_notes = '~/Documents/notes/',
-                notes = '~/OneDrive/notes/',
+                -- notes = '~/OneDrive/notes/',
+                -- NOTE: need to adjust for mac vs windows
+                notes = '~/smb/mplilly/Documents/notes',
               },
               default_workspace = 'notes',
             },
           },
           ['core.integrations.treesitter'] = {},
-          ['core.export'] = {}
+          ['core.export'] = {},
         },
       }
     end,
