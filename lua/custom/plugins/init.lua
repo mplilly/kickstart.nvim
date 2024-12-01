@@ -67,6 +67,7 @@ return {
           ['core.defaults'] = {},
           ['core.concealer'] = {
             config = {
+              icon_preset = 'diamond',
               icons = {
                 todo = {
                   undone = {
@@ -81,7 +82,7 @@ return {
               workspaces = {
                 -- notes = '~/OneDrive/notes/',
                 -- NOTE: need to adjust for mac vs windows
-                notes = '~/smb/mplilly/Documents/notes',
+                notes = '~/Documents/notes',
               },
               default_workspace = 'notes',
             },
