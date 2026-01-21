@@ -142,7 +142,7 @@ return {
             config = {
               workspaces = {
                 -- NOTE: need to adjust for mac vs windows
-                notes = '~/Documents/notes',
+                notes = '~/smb/cee/Documents/notes',
               },
               default_workspace = 'notes',
             },
