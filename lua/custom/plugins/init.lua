@@ -138,11 +138,23 @@ return {
               org_clock_in_persist = true,
               -- ui = {
               --     menu = {
-              --         handler = org_modern.menu,
+              --         handler = function(data)
+              --             Menu:new():open(data)
+              --         end,
               --     },
               -- },
           })
-          require('org-bullets').setup()
+          require('org-bullets').setup({
+              symbols = {
+                  list = "",
+                  headlines = "",
+                  checkboxes = {
+                      half = { "", "@org.checkbox.halfchecked" },
+                      done = { "", "@org.keyword.done" },
+                      todo = { "*", "@org.keyword.todo" },
+                  },
+              },
+          })
 
           -- Experimental LSP support
           vim.lsp.enable('org')
