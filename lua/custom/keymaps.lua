@@ -37,9 +37,10 @@ vim.keymap.set('n', '<leader>x', ':bd<CR>', { desc = 'delete buffer' })
 -- cd to directory of current file
 vim.keymap.set('n', '<leader>C', ':cd %:h', { desc = 'cd to directory of current file' })
 
--- Neorg keymap
-vim.keymap.set({ 'n' }, '<Leader>ni', ':Neorg index<CR>', { silent = true })
-vim.keymap.set({ 'n' }, '<Leader>nc', ':Neorg toggle-concealer<CR>', { silent = true })
-
 -- Oil keymap
 vim.keymap.set("n", "-", "<CMD>Oil<CR>", {desc = "Open parent directory"})
+
+-- Orgmode keymaps
+vim.keymap.set("n", "<leader>on", function()
+    vim.cmd.edit(vim.fn.expand("~/smb/cee/Documents/orgfiles/index.org"))
+end, { desc = "Org Index"})

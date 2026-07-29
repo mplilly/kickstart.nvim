@@ -20,6 +20,7 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require('lazy').setup({
+
   'NMAC427/guess-indent.nvim',
 
   { -- Adds git related signs to the gutter, as well as utilities for managing changes
@@ -39,7 +40,14 @@ require('lazy').setup({
     'folke/which-key.nvim',
     event = 'VimEnter', -- Sets the loading event to 'VimEnter'
     config = function() -- This is the function that runs, AFTER loading
-      require('which-key').setup()
+      require('which-key').setup({
+        -- disable = {
+        --   ft = { 'org', 'org_agenda' },
+        -- },
+        defer = function(ctx)
+          return ctx.filetype == 'org' or ctx.filetype == 'org_agenda'
+        end,
+      })
 
       -- Document existing key chains
       require('which-key').add({
@@ -101,12 +109,16 @@ require('lazy').setup({
       pcall(require('telescope').load_extension, 'ui-select')
 
       local builtin = require 'telescope.builtin'
+      local orgdir = vim.fn.expand("~/smb/cee/Documents/orgfiles")
       vim.keymap.set('n', '<leader>sh', builtin.help_tags, { desc = '[s]earch [h]elp' })
       vim.keymap.set('n', '<leader>sk', builtin.keymaps, { desc = '[s]earch [k]eymaps' })
       vim.keymap.set('n', '<leader>sf', builtin.find_files, { desc = '[s]earch [f]iles' })
       vim.keymap.set('n', '<leader>ss', builtin.builtin, { desc = '[s]earch [s]elect Telescope' })
       vim.keymap.set('n', '<leader>sw', builtin.grep_string, { desc = '[s]earch current [w]ord' })
       vim.keymap.set('n', '<leader>sg', builtin.live_grep, { desc = '[s]earch by [g]rep' })
+--      vim.keymap.set('n', '<leader>so', function()
+--          builtin.live_grep({ cwd = orgdir, prompt_title = 'grep orgfiles'})
+--      end, desc = '[s]earch [o]rgfiles by grep' })
       vim.keymap.set('n', '<leader>sd', builtin.diagnostics, { desc = '[s]earch [d]iagnostics' })
       vim.keymap.set('n', '<leader>sr', builtin.resume, { desc = '[s]earch [r]esume' })
       vim.keymap.set('n', '<leader>s.', builtin.oldfiles, { desc = '[s]earch Recent Files ("." for repeat)' })
@@ -152,6 +164,9 @@ require('lazy').setup({
   {
     'saghen/blink.cmp',
     event = 'VimEnter',
+    dependencies = {
+      'saghen/blink.lib',
+    },
     --- @module 'blink.cmp'
     --- @type blink.cmp.Config
     opts = {
