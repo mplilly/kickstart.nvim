@@ -146,12 +146,12 @@ return {
           })
           require('org-bullets').setup({
               symbols = {
-                  list = "",
-                  headlines = "",
+                  list = "•",
+                  headlines = { "◉", "○", "✸", "✿" },
                   checkboxes = {
-                      half = { "", "@org.checkbox.halfchecked" },
-                      done = { "", "@org.keyword.done" },
-                      todo = { "*", "@org.keyword.todo" },
+                      half = { "◔", "@org.checkbox.halfchecked" },
+                      done = { "✓", "@org.keyword.done" },
+                      todo = { "˟", "@org.keyword.todo" },
                   },
               },
           })
